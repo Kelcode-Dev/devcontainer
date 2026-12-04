@@ -15,3 +15,4 @@ docker run --rm "$1" bash -ec '
   printf "example: 42\\n" | yq -e ".example == 42" >/dev/null
   fix-vscode-copilot-timeout --help >/dev/null
 '
+docker run --rm "$1" bash -ic '[[ ${BASH_ALIASES[ll]} == "ls -lah --color" ]]'

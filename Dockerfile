@@ -18,3 +18,4 @@ RUN apt-get update \
 
 COPY --chmod=0755 scripts/fix-vscode-copilot-timeout /usr/local/bin/fix-vscode-copilot-timeout
 USER vscode
+RUN printf "\n# Kelcode shell aliases\nalias ll='ls -lah --color'\n" >> /home/vscode/.bashrc

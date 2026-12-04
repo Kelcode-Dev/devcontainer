@@ -19,6 +19,8 @@ Tools are installed from the Debian repositories. Debian's `yq` is the Python jq
 
 Kubernetes, cloud tooling, language runtimes and Docker access remain project-specific.
 
+Interactive Bash sessions for the `vscode` user include `ll` as an alias for `ls -lah --color`.
+
 ## Getting started
 
 Once the first image release has passed CI and been published, use the following in your project's `.devcontainer/devcontainer.json`:
