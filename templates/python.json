@@ -1,0 +1,11 @@
+{
+  "name": "Python",
+  "image": "ghcr.io/kelcode-dev/devcontainer:0.1.0",
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  }
+}
