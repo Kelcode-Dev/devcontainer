@@ -1,0 +1,52 @@
+# Kelcode DevContainer
+
+A small, reusable development environment foundation for VS Code Dev Containers and compatible tooling.
+
+The base image is built on the upstream Debian Bookworm Dev Container image. Language runtimes are selected per project using official Dev Container Features instead of bundling every runtime into the base.
+
+## Getting started
+
+Once the first image release has passed CI and been published, use the following in your project's `.devcontainer/devcontainer.json`:
+
+```json
+{
+  "name": "My project",
+  "image": "ghcr.io/kelcode-dev/devcontainer:0.1.0",
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true
+}
+```
+
+For local development before publication, clone this repository and run `docker build --pull -t kelcode-devcontainer:local .`, then reference that local image instead.
+
+See [templates](templates/) for Node.js, PHP and Python configurations. Copy the appropriate JSON file into your project's `.devcontainer/devcontainer.json` and adjust runtime versions, forwarded ports and lifecycle commands.
+
+## Optional VS Code HTTP timeout workaround
+
+The base includes `fix-vscode-copilot-timeout`, but never executes it automatically. It modifies the bundled VS Code Server Undici client, not your application's dependencies.
+
+After VS Code Server is installed, run inside the remote environment:
+
+```bash
+sudo fix-vscode-copilot-timeout --server-dir /vscode/vscode-server/bin/linux-x64 --timeout-ms 900000
+```
+
+Use `--timeout-ms 0` only if you deliberately want to disable the default body and header timeouts. This affects other consumers of the same bundled Undici client, not just Copilot. Explicit request/client timeouts are preserved. The script refuses unfamiliar implementations and ambiguous server installations, creates a backup, and requires a remote server restart. VS Code updates may replace the patched file. This is an unsupported workaround, not an official VS Code setting.
+
+## Design principles
+
+- Public tooling; private project configuration
+- Non-root development user; no privileged mode or Docker socket by default
+- No credentials, private endpoints or organisation-specific certificates in images
+- Runtime versions, application dependencies and services belong to the consuming project
+- Versioned releases rather than floating latest tags
+
+## Releases
+
+CI builds and smoke-tests the image and scans it for vulnerabilities. Publishing is restricted to explicit semantic-version tags, such as `v0.1.0`. The first release must be validated before use. GHCR package visibility may need to be changed to public separately from repository visibility.
+
+Initial scope: Linux amd64. ARM64 builds, signed releases and SBOM publication are follow-up work. Upstream image tags and OS packages are refreshed during builds; consumers requiring immutable inputs should pin a published image digest.
+
+## Licence
+
+Apache-2.0.
