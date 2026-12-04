@@ -28,10 +28,10 @@ def locate(server_dir, commit):
         if not root.is_dir():
             continue
         for path in root.glob("*/" + str(RELATIVE)):
-            if path.is_file() and (not commit or path.parent.parent.parent.parent.name == commit):
+            if path.is_file() and (not commit or path.parents[4].name == commit):
                 candidates.add(path.resolve())
         for path in root.glob("*/server/" + str(RELATIVE)):
-            if path.is_file() and (not commit or path.parent.parent.parent.parent.parent.name == "Stable-" + commit):
+            if path.is_file() and (not commit or path.parents[5].name == "Stable-" + commit):
                 candidates.add(path.resolve())
     if len(candidates) != 1:
         raise ValueError("Expected exactly one server installation; use --server-dir and --commit. Found:\n" +
