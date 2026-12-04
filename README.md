@@ -2,7 +2,22 @@
 
 A small, reusable development environment foundation for VS Code Dev Containers and compatible tooling.
 
-The base image is built on the upstream Debian Bookworm Dev Container image. Language runtimes are selected per project using official Dev Container Features instead of bundling every runtime into the base.
+The base image is built on the upstream Debian 13 (Trixie) Dev Container image. Language runtimes are selected per project using official Dev Container Features instead of bundling every runtime into the base.
+
+## Included tooling
+
+| Category | Commands |
+| --- | --- |
+| Build and automation | `just`, `make` |
+| Source control | `git`, `git-lfs`, `gh`, `ssh` |
+| Search and inspection | `rg`, `fd`, `bat`, `fzf`, `tree`, `less` |
+| Data and shell quality | `jq`, `yq`, `shellcheck`, `shfmt` |
+| HTTP and network diagnostics | `curl`, `http`, `dig`, `ip`, `nc`, `openssl` |
+| Utilities | `hyperfine`, `rsync`, `zip`, `unzip`, `python3` |
+
+Tools are installed from the Debian repositories. Debian's `yq` is the Python jq wrapper, not the Mike Farah Go implementation; scripts must use compatible syntax. Debian's `fdfind` and `batcat` are also exposed under their conventional command names (`fd` and `bat`) if those names are not already available.
+
+Kubernetes, cloud tooling, language runtimes and Docker access remain project-specific.
 
 ## Getting started
 
@@ -43,7 +58,7 @@ Use `--timeout-ms 0` only if you deliberately want to disable the default body a
 
 ## Releases
 
-CI builds and smoke-tests the image and scans it for vulnerabilities. Publishing is restricted to explicit semantic-version tags, such as `v0.1.0`. The first release must be validated before use. GHCR package visibility may need to be changed to public separately from repository visibility.
+CI builds and smoke-tests the image and scans it for vulnerabilities, including a weekly scheduled build. Publishing is restricted to explicit semantic-version tags, such as `v0.1.0`. The first release must be validated before use. GHCR package visibility may need to be changed to public separately from repository visibility.
 
 Initial scope: Linux amd64. ARM64 builds, signed releases and SBOM publication are follow-up work. Upstream image tags and OS packages are refreshed during builds; consumers requiring immutable inputs should pin a published image digest.
 
