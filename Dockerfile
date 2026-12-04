@@ -6,7 +6,8 @@ LABEL org.opencontainers.image.source="https://github.com/Kelcode-Dev/devcontain
 
 USER root
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --with-new-pkgs --no-install-recommends \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         ca-certificates curl git git-lfs jq ripgrep unzip zip python3 openssh-client less \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
